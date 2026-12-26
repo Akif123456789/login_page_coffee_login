@@ -1,0 +1,6 @@
+{
+  "name": "KuroKissa — Roastery & Anime Bar",
+  "description": "Late-night Tokyo kissaten roastery, anime screening lounge, drink order-ahead bar, and small-batch coffee & merch shop.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

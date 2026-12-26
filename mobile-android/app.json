@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "KuroKissa",
+    "slug": "kurokissa-android",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#111317",
+    "android": {
+      "package": "com.kurokissa.roastery",
+      "adaptiveIcon": {
+        "backgroundColor": "#111317"
+      },
+      "softwareKeyboardLayoutMode": "pan"
+    },
+    "plugins": []
+  }
+}

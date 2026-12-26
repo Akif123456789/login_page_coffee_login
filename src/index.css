@@ -1,0 +1,950 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Colors - Light Tokens (kept for parity) */
+  --color-light-primary: #A43E00;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #FF6B1A;
+  --color-light-on-primary-container: #591E00;
+  --color-light-secondary: #006875;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #00E3FD;
+  --color-light-on-secondary-container: #00616D;
+  --color-light-background: #F9F9FF;
+  --color-light-on-background: #1A1C20;
+  --color-light-surface: #F9F9FF;
+  --color-light-on-surface: #1A1C20;
+
+  /* Colors - Dark Tokens (primary theme) */
+  --color-dark-primary: #FFB596;
+  --color-dark-on-primary: #581E00;
+  --color-dark-primary-container: #FF6B1A;
+  --color-dark-on-primary-container: #591E00;
+  --color-dark-secondary: #BDF4FF;
+  --color-dark-on-secondary: #00363D;
+  --color-dark-secondary-container: #00E3FD;
+  --color-dark-on-secondary-container: #00616D;
+  --color-dark-tertiary: #8DCDFF;
+  --color-dark-on-tertiary: #00344F;
+  --color-dark-tertiary-container: #00A2EB;
+  --color-dark-on-tertiary-container: #003550;
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+  --color-dark-error-container: #93000A;
+  --color-dark-on-error-container: #FFDAD6;
+  --color-dark-background: #111317;
+  --color-dark-on-background: #E2E2E8;
+  --color-dark-surface: #111317;
+  --color-dark-surface-dim: #111317;
+  --color-dark-surface-bright: #37393E;
+  --color-dark-surface-container-lowest: #0C0E12;
+  --color-dark-surface-container-low: #1A1C20;
+  --color-dark-surface-container: #1E2024;
+  --color-dark-surface-container-high: #282A2E;
+  --color-dark-surface-container-highest: #333539;
+  --color-dark-on-surface: #E2E2E8;
+  --color-dark-surface-variant: #5A4137;
+  --color-dark-on-surface-variant: #E2BFB2;
+  --color-dark-outline: #A98A7E;
+  --color-dark-outline-variant: #5A4137;
+  --color-dark-inverse-surface: #E2E2E8;
+  --color-dark-inverse-on-surface: #2F3035;
+  --color-dark-inverse-primary: #A43E00;
+
+  /* Spacing */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 32px;
+
+  /* Typography */
+  --font-display: "Space Grotesk", sans-serif;
+  --font-headline: "Space Grotesk", sans-serif;
+  --font-title: "Instrument Sans", sans-serif;
+  --font-body: "Instrument Sans", sans-serif;
+  --font-label: "Instrument Sans", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  /* Font Sizes */
+  --text-display-lg: 56px;
+  --text-display-lg--line-height: 64px;
+  --text-display-lg--letter-spacing: -1.2px;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 34px;
+  --text-display-lg-mobile--line-height: 40px;
+  --text-display-lg-mobile--letter-spacing: -0.6px;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 44px;
+  --text-headline-lg--letter-spacing: -0.6px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-lg-mobile: 28px;
+  --text-headline-lg-mobile--line-height: 34px;
+  --text-headline-lg-mobile--letter-spacing: -0.4px;
+  --text-headline-lg-mobile--font-weight: 700;
+
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 32px;
+  --text-headline-md--letter-spacing: -0.25px;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-lg: 20px;
+  --text-title-lg--line-height: 28px;
+  --text-title-lg--letter-spacing: -0.1px;
+  --text-title-lg--font-weight: 600;
+
+  --text-title-md: 16px;
+  --text-title-md--line-height: 24px;
+  --text-title-md--letter-spacing: 0px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0.1px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.2px;
+  --text-label-md--font-weight: 600;
+
+  --text-mono-md: 14px;
+  --text-mono-md--line-height: 20px;
+  --text-mono-md--font-weight: 400;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  *:focus-visible {
+    outline: 2px solid #00E3FD;
+    outline-offset: 2px;
+  }
+}
+
+.type-3d-hero {
+  text-shadow:
+    0 1px 0 #7D2D00,
+    0 2px 0 #581E00,
+    0 3px 0 #360F00,
+    0 4px 0 #1A0800,
+    0 10px 26px rgba(255, 107, 26, 0.28),
+    -1px -1px 0 rgba(0, 227, 253, 0.22);
+}
+
+.type-3d-section {
+  text-shadow:
+    0 2px 0 #0C0E12,
+    0 4px 14px rgba(0, 227, 253, 0.18);
+}
+
+.card-3d {
+  box-shadow:
+    0 18px 38px -14px rgba(0, 0, 0, 0.88),
+    0 0 0 1px rgba(0, 227, 253, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition:
+    transform 220ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 220ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 220ms ease-out;
+}
+
+.card-3d:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 26px 48px -12px rgba(0, 0, 0, 0.95),
+    0 0 24px -6px rgba(0, 227, 253, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.hero-3d-frame {
+  transform: perspective(1200px) rotateY(-4deg) rotateX(2deg);
+  box-shadow:
+    18px 24px 50px -10px rgba(0, 0, 0, 0.92),
+    -10px -10px 36px -12px rgba(0, 227, 253, 0.25),
+    10px 10px 36px -12px rgba(255, 107, 26, 0.28);
+  transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.hero-3d-frame:hover {
+  transform: perspective(1200px) rotateY(-1deg) rotateX(0.5deg) translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-3d-frame {
+    transform: none;
+  }
+  .card-3d:hover,
+  .hero-3d-frame:hover {
+    transform: none;
+  }
+}
+
+.btn-3d-orange {
+  box-shadow: 0 4px 0 #7D2D00, 0 10px 24px -4px rgba(255, 107, 26, 0.42);
+  transition:
+    transform 120ms ease-out,
+    box-shadow 120ms ease-out,
+    background-color 120ms ease-out;
+}
+
+.btn-3d-orange:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #7D2D00, 0 14px 28px -4px rgba(255, 107, 26, 0.52);
+}
+
+.btn-3d-orange:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #7D2D00, 0 4px 12px -2px rgba(255, 107, 26, 0.35);
+}
+
+.btn-3d-aqua {
+  box-shadow: 0 4px 0 #004F58, 0 10px 24px -4px rgba(0, 227, 253, 0.24);
+  transition:
+    transform 120ms ease-out,
+    box-shadow 120ms ease-out,
+    background-color 120ms ease-out;
+}
+
+.btn-3d-aqua:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 #004F58, 0 14px 28px -4px rgba(0, 227, 253, 0.34);
+}
+
+.btn-3d-aqua:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #004F58, 0 4px 12px -2px rgba(0, 227, 253, 0.2);
+}
+
+.hero-atmosphere {
+  background-image:
+    radial-gradient(circle at 78% 35%, rgba(0, 227, 253, 0.16), transparent 45%),
+    radial-gradient(circle at 18% 75%, rgba(255, 107, 26, 0.16), transparent 42%);
+}
+
+/* ============================================================================
+   KUROKISSA MOTION & ANIMATION SYSTEM (50 EFFECTS)
+   ============================================================================ */
+
+/* 48. Page Scroll Snap */
+.snap-page {
+  scroll-snap-type: y proximity;
+}
+.snap-section {
+  scroll-snap-align: start;
+}
+
+/* 46. Ambient Background Animation */
+@keyframes ambientShift {
+  0%, 100% {
+    background-position: 0% 50%, 100% 50%;
+    filter: hue-rotate(0deg);
+  }
+  50% {
+    background-position: 100% 35%, 0% 65%;
+    filter: hue-rotate(8deg);
+  }
+}
+
+.ambient-bg {
+  background-image:
+    radial-gradient(ellipse 65% 55% at 80% 25%, rgba(0, 227, 253, 0.16), transparent 60%),
+    radial-gradient(ellipse 55% 50% at 15% 80%, rgba(255, 107, 26, 0.16), transparent 60%),
+    linear-gradient(125deg, #0C0E12 0%, #111317 48%, #151922 100%);
+  background-size: 160% 160%, 160% 160%, 100% 100%;
+  animation: ambientShift 18s ease-in-out infinite;
+}
+
+/* 22. Animated Gradient */
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animated-gradient-bar {
+  background: linear-gradient(90deg, #FF6B1A, #FFB596, #00E3FD, #00A2EB, #FF6B1A);
+  background-size: 300% 100%;
+  animation: gradientFlow 6s linear infinite;
+}
+
+.animated-gradient-text {
+  background: linear-gradient(110deg, #E2E2E8 10%, #FFB596 35%, #FF6B1A 55%, #00E3FD 82%, #E2E2E8 98%);
+  background-size: 260% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientFlow 9s ease-in-out infinite;
+}
+
+/* 47. Grain Texture Animation */
+@keyframes grainJitter {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-2%, 1.5%); }
+  40% { transform: translate(1.5%, -2%); }
+  60% { transform: translate(-1%, -1%); }
+  80% { transform: translate(2%, 1%); }
+}
+
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  animation: grainJitter 1.4s steps(4) infinite;
+}
+
+/* 2. Coffee Steam Animation */
+@keyframes steamRise {
+  0% {
+    transform: translateY(10px) translateX(0) scaleX(0.8);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.55;
+  }
+  65% {
+    transform: translateY(-28px) translateX(8px) scaleX(1.18);
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(-60px) translateX(-6px) scaleX(1.45);
+    opacity: 0;
+  }
+}
+
+.steam-wisp {
+  animation: steamRise 4.2s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* 29. Smoke Effect */
+@keyframes smokeDrift {
+  0% {
+    transform: translate3d(-10%, 10%, 0) scale(0.9) rotate(0deg);
+    opacity: 0.14;
+  }
+  50% {
+    transform: translate3d(10%, -8%, 0) scale(1.22) rotate(12deg);
+    opacity: 0.28;
+  }
+  100% {
+    transform: translate3d(-10%, 10%, 0) scale(0.9) rotate(0deg);
+    opacity: 0.14;
+  }
+}
+
+.smoke-plume {
+  filter: blur(42px);
+  animation: smokeDrift 16s ease-in-out infinite;
+}
+
+/* 19. Morphing Animation */
+@keyframes morphBlob {
+  0%, 100% {
+    border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+    transform: rotate(0deg) scale(1);
+  }
+  33% {
+    border-radius: 68% 32% 45% 55% / 58% 38% 62% 42%;
+    transform: rotate(12deg) scale(1.06);
+  }
+  66% {
+    border-radius: 36% 64% 38% 62% / 38% 64% 36% 62%;
+    transform: rotate(-8deg) scale(0.95);
+  }
+}
+
+.morph-orb {
+  animation: morphBlob 14s ease-in-out infinite;
+}
+
+/* 9. 3D Floating Objects */
+@keyframes float3D {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotateX(14deg) rotateY(-18deg) rotateZ(0deg);
+  }
+  50% {
+    transform: translate3d(0, -16px, 24px) rotateX(-8deg) rotateY(16deg) rotateZ(8deg);
+  }
+}
+
+.float-3d {
+  transform-style: preserve-3d;
+  animation: float3D 6.5s ease-in-out infinite;
+}
+
+/* 28. Floating Particle Animation */
+@keyframes particleRise {
+  0% {
+    transform: translate3d(0, 20px, 0) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 18px), -180px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.floating-particle {
+  animation: particleRise var(--duration, 10s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* 10. Liquid Glass & 11. Glassmorphism */
+.liquid-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(30, 32, 36, 0.72) 0%,
+    rgba(12, 14, 18, 0.62) 55%,
+    rgba(0, 227, 253, 0.08) 100%
+  );
+  backdrop-filter: blur(18px) saturate(155%);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(0, 227, 253, 0.12),
+    0 14px 36px -12px rgba(0, 0, 0, 0.75);
+}
+
+.glass-panel {
+  background: rgba(26, 28, 32, 0.66);
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 18px 42px -18px rgba(0, 0, 0, 0.82);
+}
+
+/* 12. Holographic Effect */
+.holo-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.holo-card::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  pointer-events: none;
+  background: conic-gradient(
+    from 120deg at 50% 50%,
+    transparent 0deg,
+    rgba(0, 227, 253, 0.18) 55deg,
+    rgba(255, 107, 26, 0.18) 125deg,
+    rgba(189, 244, 255, 0.14) 190deg,
+    transparent 260deg
+  );
+  opacity: 0;
+  transform: rotate(0deg);
+  transition: opacity 280ms ease-out;
+  mix-blend-mode: screen;
+}
+
+.holo-card:hover::after {
+  opacity: 1;
+  animation: holoSpin 5s linear infinite;
+}
+
+@keyframes holoSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 30. Light Sweep Animation */
+.light-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.light-sweep::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -120%;
+  width: 65%;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 40%,
+    rgba(0, 227, 253, 0.22) 50%,
+    rgba(255, 107, 26, 0.14) 60%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 620ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.light-sweep:hover::before {
+  left: 145%;
+}
+
+/* 31. Shimmer Effect & 38. Skeleton Loading */
+@keyframes shimmerSlide {
+  0% { background-position: -220% 0; }
+  100% { background-position: 220% 0; }
+}
+
+.shimmer-bar {
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.36) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmerSlide 2.2s linear infinite;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    #1A1C20 25%,
+    #282A2E 45%,
+    #333539 50%,
+    #282A2E 55%,
+    #1A1C20 75%
+  );
+  background-size: 220% 100%;
+  animation: shimmerSlide 1.6s ease-in-out infinite;
+}
+
+/* 4. Text Reveal & 13. Motion Blur */
+@keyframes textRevealUp {
+  0% {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(24px);
+    filter: blur(8px);
+    opacity: 0;
+  }
+  100% {
+    clip-path: inset(0 0 -20% 0);
+    transform: translateY(0);
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+
+.text-reveal {
+  animation: textRevealUp 720ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* 5. Image Reveal */
+@keyframes imageRevealClip {
+  0% {
+    clip-path: inset(0 0 100% 0);
+    transform: scale(1.09);
+    filter: blur(10px);
+    opacity: 0.4;
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+    filter: blur(0);
+    opacity: 1;
+  }
+}
+
+.image-reveal {
+  animation: imageRevealClip 760ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* 3. Kinetic Typography */
+@keyframes kineticFloat {
+  0%, 100% { transform: translateY(0) skewX(0deg); }
+  50% { transform: translateY(-2px) skewX(-2deg); }
+}
+
+.kinetic-word {
+  display: inline-block;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), color 220ms ease-out;
+}
+
+.kinetic-word:hover {
+  transform: translateY(-4px) scale(1.04) skewX(-4deg);
+  color: #00E3FD;
+}
+
+/* 20. SVG Path Animation & 21. Logo Reveal */
+@keyframes pathDraw {
+  from {
+    stroke-dashoffset: 320;
+    opacity: 0.25;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.svg-draw-path {
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  animation: pathDraw 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes logoRevealPop {
+  0% {
+    transform: scale(0.72) rotate(-12deg);
+    opacity: 0;
+    filter: blur(6px);
+  }
+  65% {
+    transform: scale(1.08) rotate(3deg);
+    opacity: 1;
+    filter: blur(0);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.logo-reveal {
+  animation: logoRevealPop 680ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* 23. Marquee Animation */
+@keyframes marqueeScroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* 25. Card Flip Animation */
+.flip-scene {
+  perspective: 1200px;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flip-scene.is-flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-face-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+}
+
+/* 27. Infinite Loop Vinyl Spin */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.spin-slow {
+  animation: spinSlow 11s linear infinite;
+}
+
+/* 32. Ripple Effect */
+@keyframes rippleExpand {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(4.2);
+    opacity: 0;
+  }
+}
+
+.ripple-wave {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.65) 0%, rgba(0, 227, 253, 0.35) 55%, transparent 100%);
+  animation: rippleExpand 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 33. Menu Slide Animation */
+@keyframes menuSlideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-14px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.menu-slide-in {
+  animation: menuSlideDown 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* 34. Shopping Cart Bounce */
+@keyframes cartBounce {
+  0% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.24) rotate(-12deg); }
+  55% { transform: scale(0.92) rotate(8deg); }
+  80% { transform: scale(1.08) rotate(-3deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.cart-bounce {
+  animation: cartBounce 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 35. Flying Add-to-Cart Particle */
+@keyframes flyToCart {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+    filter: blur(0px);
+  }
+  50% {
+    opacity: 1;
+    filter: blur(2px);
+  }
+  100% {
+    transform: translate(var(--fly-x, 200px), var(--fly-y, -300px)) scale(0.35);
+    opacity: 0;
+    filter: blur(4px);
+  }
+}
+
+.fly-cart-dot {
+  animation: flyToCart 640ms cubic-bezier(0.22, 0.9, 0.32, 1) forwards;
+}
+
+/* 16. Smooth Page Transition & 17. Liquid Curtain */
+@keyframes pageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.page-enter {
+  animation: pageEnter 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes liquidCurtain {
+  0% {
+    transform: translateY(105%) scaleY(1.1);
+  }
+  45% {
+    transform: translateY(0%) scaleY(1);
+  }
+  55% {
+    transform: translateY(0%) scaleY(1);
+  }
+  100% {
+    transform: translateY(-108%) scaleY(1.12);
+  }
+}
+
+.liquid-curtain {
+  animation: liquidCurtain 780ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+/* 36. Modal / Drawer Entrance */
+@keyframes drawerEnter {
+  0% {
+    transform: translateX(100%);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.drawer-enter {
+  animation: drawerEnter 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes modalPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(16px);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+.modal-enter {
+  animation: modalPop 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* 49. Accordion Smooth Grid Expand */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 300ms cubic-bezier(0.16, 1, 0.3, 1), opacity 240ms ease-out;
+  opacity: 0;
+}
+
+.accordion-content.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* 50. Animated Underline Effect */
+.animated-underline {
+  position: relative;
+}
+
+.animated-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg, #FF6B1A, #00E3FD);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animated-underline:hover::after,
+.animated-underline[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* 18. Image Distortion on Hover */
+.distort-hover {
+  transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1), filter 260ms ease-out;
+}
+
+.group:hover .distort-hover,
+.distort-hover:hover {
+  filter: url(#liquid-distort);
+}
+
+/* 24. Hover Zoom */
+.hover-zoom {
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .hover-zoom,
+.hover-zoom:hover {
+  transform: scale(1.07);
+}
+
+/* 45. 3D Product Rotation */
+.product-rotate-3d {
+  perspective: 1100px;
+}
+
+.product-rotate-stage {
+  transform-style: preserve-3d;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-bg,
+  .animated-gradient-bar,
+  .animated-gradient-text,
+  .grain-overlay,
+  .steam-wisp,
+  .smoke-plume,
+  .morph-orb,
+  .float-3d,
+  .floating-particle,
+  .marquee-track,
+  .spin-slow,
+  .shimmer-bar,
+  .skeleton-shimmer,
+  .svg-draw-path,
+  .logo-reveal,
+  .text-reveal,
+  .image-reveal,
+  .page-enter,
+  .liquid-curtain,
+  .drawer-enter,
+  .modal-enter,
+  .cart-bounce,
+  .menu-slide-in {
+    animation: none !important;
+  }
+  .snap-page {
+    scroll-snap-type: none;
+  }
+  .animated-gradient-text {
+    color: #E2E2E8;
+    background: none;
+  }
+  .distort-hover:hover,
+  .group:hover .distort-hover {
+    filter: none;
+  }
+}

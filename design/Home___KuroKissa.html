@@ -1,0 +1,434 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — KuroKissa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f0bae677a234de20===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#A43E00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FF6B1A',
+        'light-on-primary-container': '#591E00',
+        'light-secondary': '#006875',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#00E3FD',
+        'light-on-secondary-container': '#00616D',
+        'light-tertiary': '#006493',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00A2EB',
+        'light-on-tertiary-container': '#003550',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#1A1C20',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D9D9DF',
+        'light-surface-bright': '#F9F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3F9',
+        'light-surface-container': '#EDEDF3',
+        'light-surface-container-high': '#E8E8EE',
+        'light-surface-container-highest': '#E2E2E8',
+        'light-on-surface': '#1A1C20',
+        'light-surface-variant': '#FFDBCD',
+        'light-on-surface-variant': '#5A4137',
+        'light-outline': '#8E7165',
+        'light-outline-variant': '#E2BFB2',
+        'light-inverse-surface': '#2F3035',
+        'light-inverse-on-surface': '#F0F0F6',
+        'light-inverse-primary': '#FFB596',
+        'dark-primary': '#FFB596',
+        'dark-on-primary': '#581E00',
+        'dark-primary-container': '#FF6B1A',
+        'dark-on-primary-container': '#591E00',
+        'dark-secondary': '#BDF4FF',
+        'dark-on-secondary': '#00363D',
+        'dark-secondary-container': '#00E3FD',
+        'dark-on-secondary-container': '#00616D',
+        'dark-tertiary': '#8DCDFF',
+        'dark-on-tertiary': '#00344F',
+        'dark-tertiary-container': '#00A2EB',
+        'dark-on-tertiary-container': '#003550',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111317',
+        'dark-on-background': '#E2E2E8',
+        'dark-surface': '#111317',
+        'dark-surface-dim': '#111317',
+        'dark-surface-bright': '#37393E',
+        'dark-surface-container-lowest': '#0C0E12',
+        'dark-surface-container-low': '#1A1C20',
+        'dark-surface-container': '#1E2024',
+        'dark-surface-container-high': '#282A2E',
+        'dark-surface-container-highest': '#333539',
+        'dark-on-surface': '#E2E2E8',
+        'dark-surface-variant': '#5A4137',
+        'dark-on-surface-variant': '#E2BFB2',
+        'dark-outline': '#A98A7E',
+        'dark-outline-variant': '#5A4137',
+        'dark-inverse-surface': '#E2E2E8',
+        'dark-inverse-on-surface': '#2F3035',
+        'dark-inverse-primary': '#A43E00',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .type-3d-hero {
+      text-shadow:
+        0 1px 0 #7D2D00,
+        0 2px 0 #581E00,
+        0 3px 0 #360F00,
+        0 4px 0 #1A0800,
+        0 10px 26px rgba(255, 107, 26, 0.28),
+        -1px -1px 0 rgba(0, 227, 253, 0.22);
+    }
+    .type-3d-section {
+      text-shadow:
+        0 2px 0 #0C0E12,
+        0 4px 14px rgba(0, 227, 253, 0.18);
+    }
+    .card-3d {
+      box-shadow:
+        0 18px 38px -14px rgba(0, 0, 0, 0.88),
+        0 0 0 1px rgba(0, 227, 253, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 220ms cubic-bezier(0.2, 0, 0, 1), box-shadow 220ms cubic-bezier(0.2, 0, 0, 1), border-color 220ms ease-out;
+    }
+    .card-3d:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 26px 48px -12px rgba(0, 0, 0, 0.95),
+        0 0 24px -6px rgba(0, 227, 253, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .hero-3d-frame {
+      transform: perspective(1200px) rotateY(-4deg) rotateX(2deg);
+      box-shadow:
+        18px 24px 50px -10px rgba(0, 0, 0, 0.92),
+        -10px -10px 36px -12px rgba(0, 227, 253, 0.25),
+        10px 10px 36px -12px rgba(255, 107, 26, 0.28);
+      transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .hero-3d-frame:hover {
+      transform: perspective(1200px) rotateY(-1deg) rotateX(0.5deg) translateY(-4px);
+    }
+    .btn-3d-orange {
+      box-shadow: 0 4px 0 #7D2D00, 0 10px 24px -4px rgba(255, 107, 26, 0.42);
+      transition: transform 120ms ease-out, box-shadow 120ms ease-out, background-color 120ms ease-out;
+    }
+    .btn-3d-orange:hover { transform: translateY(-1px); box-shadow: 0 5px 0 #7D2D00, 0 14px 28px -4px rgba(255, 107, 26, 0.52); }
+    .btn-3d-orange:active { transform: translateY(2px); box-shadow: 0 2px 0 #7D2D00, 0 4px 12px -2px rgba(255, 107, 26, 0.35); }
+    .btn-3d-aqua {
+      box-shadow: 0 4px 0 #004F58, 0 10px 24px -4px rgba(0, 227, 253, 0.24);
+      transition: transform 120ms ease-out, box-shadow 120ms ease-out, background-color 120ms ease-out;
+    }
+    .btn-3d-aqua:hover { transform: translateY(-1px); box-shadow: 0 5px 0 #004F58, 0 14px 28px -4px rgba(0, 227, 253, 0.34); }
+    .hero-atmosphere {
+      background-image:
+        radial-gradient(circle at 78% 35%, rgba(0, 227, 253, 0.14), transparent 45%),
+        radial-gradient(circle at 18% 75%, rgba(255, 107, 26, 0.14), transparent 42%);
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body">
+  <div class="min-h-screen flex flex-col bg-dark-surface text-dark-on-surface">
+
+    <!-- Shared Header -->
+    <header class="sticky top-0 z-40 border-b border-dark-outline-variant bg-dark-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../home/Home.html" class="flex items-center gap-gutter-sm shrink-0">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-dark-primary-container text-dark-on-primary-container btn-3d-orange">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_cafe</span>
+          </span>
+          <span class="flex flex-col">
+            <span class="font-display text-title-lg text-dark-on-surface tracking-tight type-3d-section" data-design-text-token="title-lg">KUROKISSA</span>
+            <span class="font-mono text-label-md text-dark-secondary" data-design-text-token="label-md">ROASTERY &amp; ANIME BAR</span>
+          </span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="../home/Home.html" aria-current="page" class="font-label text-label-lg text-dark-primary border-b-2 border-dark-primary-container py-1" data-design-text-token="label-lg">Home</a>
+          <a href="../menu-order/MenuAndOrder.html" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-secondary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Menu &amp; Order</a>
+          <a href="../beans-merch-shop/BeansAndMerchShop.html" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-secondary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Beans &amp; Merch</a>
+          <a href="../events-story/EventsAndStory.html" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-secondary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Events &amp; Story</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="../menu-order/MenuAndOrder.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Open order bag" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant transition-colors duration-state-change hover:border-dark-secondary-container hover:text-dark-secondary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+            <span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-dark-secondary-container text-dark-on-secondary-container font-mono text-label-md flex items-center justify-center tabular-nums">2</span>
+          </a>
+          <a href="../menu-order/MenuAndOrder.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="btn-3d-orange inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg hover:bg-dark-primary">
+            <span data-design-text-token="label-lg">Order Ahead</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section class="border-b border-dark-outline-variant bg-dark-surface-container-lowest hero-atmosphere">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-dark-surface-container-low text-dark-secondary border border-dark-secondary-container font-label text-label-md">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">schedule</span>
+                <span data-design-text-token="label-md">Open Until 02:00 • 8 min pickup</span>
+              </span>
+              <span class="font-mono text-label-md text-dark-primary px-gutter-md py-1.5 rounded-full bg-dark-surface-container-low border border-dark-primary-container" data-design-text-token="label-md">
+                SHIBUYA ROAST #04
+              </span>
+            </div>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-dark-on-surface text-balance type-3d-hero">
+              Obsidian Roast Meets Late-Night Anime.
+            </h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant text-pretty max-w-prose">
+              Small-batch espresso pulled over charred orange peel and sky-aqua tonics. Order drinks ahead for express counter pickup, shop house-roasted beans, or reserve a booth for tonight&#39;s OVA screening.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <a href="../menu-order/MenuAndOrder.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="btn-3d-orange inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg hover:bg-dark-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_cafe</span>
+                <span data-design-text-token="label-lg">Order Drinks Ahead</span>
+              </a>
+              <a href="../events-story/EventsAndStory.html#reserve" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="btn-3d-aqua inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-dark-surface-container-high text-dark-secondary border border-dark-secondary-container font-label text-label-lg hover:bg-dark-surface-bright">
+                <span data-design-text-token="label-lg">Reserve a Table</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="relative rounded-xl overflow-hidden border border-dark-secondary-container bg-dark-surface-container hero-3d-frame">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCgwd_L-kEL3vLnHCDCvUeNHfvpjFYThXq-nliZ-NlZr7hu6X1lRK46Ehv1QXXBmWjk1pVyP-bKoFdAwjtSIqGTbaLQkf_s_d5yKUgrSxSbhsYXXkmb1WFeI11bjZVUbY0Qt99_TjzeSGT--I8lBuG0L3sKyZOe7f4PlQ_T-yrlRxtKihiAOuC2kilwdqlEOKYK6cL9Z_oetdKYinbirE2uFFqcBbLM43XpqmkAoWfzIJoS854Ub5m2vgo" alt="KuroKissa late-night Tokyo coffee bar with orange pendant lights and sky-aqua neon reflections" class="w-full aspect-video object-cover" data-stitch-original-src="a5416eb3dd145fb6===../../images/hero_anime_cafe.jpg">
+              <div class="p-gutter-lg bg-dark-surface-container-low border-t border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-label-md text-dark-secondary" data-design-text-token="label-md">TONIGHT AT 20:00 JST</span>
+                  <span class="font-headline text-title-md text-dark-on-surface" data-design-text-token="title-md">Cyberpunk OVA Marathon + Cold Brew Flight</span>
+                </div>
+                <a href="../events-story/EventsAndStory.html" class="font-label text-label-lg text-dark-primary hover:underline" data-design-text-token="label-lg">14 Seats Left →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Highlights Bar -->
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin pb-gutter-xl grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+          <div class="card-3d p-gutter-md rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex items-center gap-gutter-md h-full">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-dark-surface-container-high text-dark-primary border border-dark-primary-container shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-dark-on-surface" data-design-text-token="title-md">8-Minute Express Bar</span>
+              <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Skip the line at Counter #2</span>
+            </div>
+          </div>
+          <div class="card-3d p-gutter-md rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex items-center gap-gutter-md h-full">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-dark-surface-container-high text-dark-secondary border border-dark-secondary-container shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">movie</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-dark-on-surface" data-design-text-token="title-md">Sky-Aqua OVA Lounge</span>
+              <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Nightly anime &amp; vinyl sets</span>
+            </div>
+          </div>
+          <div class="card-3d p-gutter-md rounded-lg bg-dark-surface-container-low border border-dark-outline-variant flex items-center gap-gutter-md h-full">
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-dark-surface-container-high text-dark-primary border border-dark-primary-container shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_fire_department</span>
+            </span>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-dark-on-surface" data-design-text-token="title-md">12kg Weekly Roasts</span>
+              <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Single-origin &amp; espresso blends</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Drinks Preview -->
+      <section class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-label-md text-dark-secondary" data-design-text-token="label-md">BARISTA SIGNATURES</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface text-balance type-3d-section" data-design-text-token="headline-lg">Orange &amp; Sky-Aqua Pours</h2>
+          </div>
+          <a href="../menu-order/MenuAndOrder.html" class="font-label text-label-lg text-dark-primary hover:underline" data-design-text-token="label-lg">Explore Full Menu →</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="card-3d flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="overflow-hidden rounded-md border border-dark-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBW78wD6Zi9zuXHoUC-TE64nl7gHuIGOd95ndbuhPjHWiRd52TeNJ5zPj7YLihrfjm0SX0VtUznOH6mrsxW7Vns7zobljca5Zarz4u1DBkRF6doKPN09NEn848BVsqtf05TxnnmWS5bk1S6BDofJg16G55eb6CXz80XFfMFlNuQQq28uHlIDrLIOyxytDvJfG_bR5eHHE2-voIpw57-IgV4qI5rcuMKhxxxHtI6olJD8ipXvzdstkVDJVMcIcuO" alt="Yuzu Espresso Tonic in ribbed glass with charred orange peel" class="w-full h-56 object-cover" data-stitch-original-src="90c523e91667ca50===../../images/drink_yuzu_espresso.jpg">
+              </div>
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Yuzu Espresso Tonic</h3>
+                  <p class="font-mono text-label-md text-dark-primary" data-design-text-token="label-md">ORANGE CITRUS • ICED 12OZ</p>
+                </div>
+                <span class="font-mono text-mono-md text-dark-on-surface tabular-nums" data-design-text-token="mono-md">$6.50</span>
+              </header>
+              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Double Shibuya ristretto layered over sparkling Kochi yuzu tonic with a torched blood-orange twist.</p>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-dark-outline-variant">
+              <span class="font-mono text-label-md text-dark-secondary" data-design-text-token="label-md">Ready in 6 min</span>
+              <a href="../menu-order/MenuAndOrder.html" class="btn-3d-orange inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg hover:bg-dark-primary">
+                <span data-design-text-token="label-lg">Order Drink</span>
+              </a>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="card-3d flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant h-full">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="overflow-hidden rounded-md border border-dark-outline-variant">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBZgvmBCNqcPwC1jMopPJguQGEbj7TjIbC-sOUTeosPcXOMzblqN5B4HcI2FiCJ1Bxw0uP4dpyKqnJd-Zp03CanFlxCaZa3_r9hX7KYB9y_jUuSX14gda3CNr2yr9eBvMa3k4-3pNsVPwiMjZG9Tp3F0kO4JJivcdF1xVU8OmrwSt4PxYQLRVokSDAZYifV0k5F3fj1I8378k-0N3YeUe1PIo_gCb2Wvw_mnkxSXmDq896ciFAywwlsqhe2lg" alt="Sky-Aqua Spirulina Matcha Latte with dark espresso float" class="w-full h-56 object-cover" data-stitch-original-src="f75fb1ae45461e08===../../images/drink_aqua_matcha.jpg">
+              </div>
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-headline text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Sky-Aqua Dirty Matcha</h3>
+                  <p class="font-mono text-label-md text-dark-secondary" data-design-text-token="label-md">ANIME SPECIAL • ICED 14OZ</p>
+                </div>
+                <span class="font-mono text-mono-md text-dark-on-surface tabular-nums" data-design-text-token="mono-md">$7.25</span>
+              </header>
+              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Blue spirulina oat milk, ceremonial Uji matcha, and a velvety single-origin espresso float.</p>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-dark-outline-variant">
+              <span class="font-mono text-label-md text-dark-secondary" data-design-text-token="label-md">Ready in 8 min</span>
+              <a href="../menu-order/MenuAndOrder.html" class="btn-3d-orange inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg hover:bg-dark-primary">
+                <span data-design-text-token="label-lg">Order Drink</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Roastery & Merch Drop -->
+      <section class="border-t border-dark-outline-variant bg-dark-surface-container-lowest">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-section">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md mb-gutter-xl">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-label-md text-dark-primary" data-design-text-token="label-md">SMALL-BATCH &amp; APPAREL</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-dark-on-surface text-balance type-3d-section" data-design-text-token="headline-lg">Take KuroKissa Home</h2>
+            </div>
+            <a href="../beans-merch-shop/BeansAndMerchShop.html" class="font-label text-label-lg text-dark-secondary hover:underline" data-design-text-token="label-lg">Shop All Beans &amp; Merch →</a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <a href="../beans-merch-shop/BeansAndMerchShop.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="card-3d grid grid-cols-1 sm:grid-cols-5 gap-gutter-md p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-primary-container items-center h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBf3q676AGCr6dGd01qExQxAgtIVmu5FXl7dfMiiVpX1R8msLfu1KiiMRRiiF9RWqpz51X4xgkJqMCm-4-kBhqJ_m65PdyN8a0ureXv19eSlUM3HDl1Hza0TgWRKYRD3zYRyXMeECUIRyNs2vz0ZCHewZ66zbMer5Nhd01UThsAw-0SYiavR4YMUdGhSxk6S-7Jfeju7AyH09GEKhDAIXKJFxNMPf7xOkP8v7hfeqbesa09yl_np6J1qcWH" alt="Shibuya Midnight Blend 250g matte black coffee bag" class="sm:col-span-2 w-full aspect-square object-cover rounded-md border border-dark-outline-variant" data-stitch-original-src="2ce0c77909737af4===../../images/beans_shibuya_bag.jpg">
+              <div class="sm:col-span-3 flex flex-col gap-gutter-sm">
+                <span class="font-mono text-label-md text-dark-primary" data-design-text-token="label-md">WHOLE BEAN • 250G</span>
+                <h3 class="font-headline text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Shibuya Midnight Blend</h3>
+                <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Dark cocoa, blood orange zest, and syrupy body roasted weekly in-house.</p>
+                <span class="font-mono text-mono-md text-dark-on-surface tabular-nums" data-design-text-token="mono-md">$22.00</span>
+              </div>
+            </a>
+
+            <a href="../beans-merch-shop/BeansAndMerchShop.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="card-3d grid grid-cols-1 sm:grid-cols-5 gap-gutter-md p-gutter-lg rounded-lg bg-dark-surface-container-low border border-dark-outline-variant hover:border-dark-secondary-container items-center h-full">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC_jYJ_AhZTndApNKU8ivXnJqLi7OifwkkRIhvbfzPvGJp22kzuaTiis7yTc_tZjLNI1_OxWWAGP9LutDZf-wZ7CAAtmBs2nM0NwqMpAUn74Cg2ac6G1Ine7wIgrWnkry4oIRe7FxDQy5W7oxnkNVpJmhvLTeE9JzU0z0jcSyzdGxWPPKF6MTsipOgf-rkTctHceD-7mPzcWRCJ6XnS-PA0GTa7PmjEogT0MFmU7oI3G2xWZ8UzI4VFQQLaR0o" alt="KuroKissa heavyweight black streetwear hoodie with orange and sky-aqua anime print" class="sm:col-span-2 w-full aspect-square object-cover rounded-md border border-dark-outline-variant" data-stitch-original-src="48f4e2281c73812a===../../images/merch_anime_hoodie.jpg">
+              <div class="sm:col-span-3 flex flex-col gap-gutter-sm">
+                <span class="font-mono text-label-md text-dark-secondary" data-design-text-token="label-md">LIMITED DROP • 460GSM</span>
+                <h3 class="font-headline text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Aqua Drip Heavy Hoodie</h3>
+                <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Matte obsidian fleece with orange katakana chest mark and sky-aqua anime back graphic.</p>
+                <span class="font-mono text-mono-md text-dark-on-surface tabular-nums" data-design-text-token="mono-md">$78.00</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="border-t border-dark-outline-variant bg-dark-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin py-gutter-xl grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-center">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-display text-title-md text-dark-on-surface" data-design-text-token="title-md">KUROKISSA ROASTERY</span>
+          <span class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">412 Neon Alley, Arts District • Open Daily 08:00 – 02:00</span>
+        </div>
+        <div class="flex flex-wrap gap-gutter-lg md:justify-center">
+          <a href="../menu-order/MenuAndOrder.html" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-secondary" data-design-text-token="label-md">Menu &amp; Order</a>
+          <a href="../beans-merch-shop/BeansAndMerchShop.html" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-secondary" data-design-text-token="label-md">Beans &amp; Merch</a>
+          <a href="../events-story/EventsAndStory.html" class="font-label text-label-md text-dark-on-surface-variant hover:text-dark-secondary" data-design-text-token="label-md">Events &amp; Reservations</a>
+        </div>
+        <div class="md:text-right">
+          <span class="font-mono text-label-md text-dark-secondary" data-design-text-token="label-md">FRESH ROASTS EVERY TUESDAY</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>
